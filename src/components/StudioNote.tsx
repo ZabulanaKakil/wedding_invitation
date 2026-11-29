@@ -93,7 +93,7 @@ function StudioDetails({
   )
 }
 
-export function StudioNote() {
+export function StudioNote({ cartToken = 0 }: { cartToken?: number }) {
   const { studio } = content
   const titleId = useId()
   const nameRef = useRef<HTMLInputElement>(null)
@@ -115,6 +115,13 @@ export function StudioNote() {
     setOpen(false)
     openerRef.current?.focus()
   }
+
+  useEffect(() => {
+    if (cartToken === 0) return
+    setError('')
+    setSent(false)
+    setOpen(true)
+  }, [cartToken])
 
   useEffect(() => {
     if (!open) return
@@ -150,7 +157,7 @@ export function StudioNote() {
   }
 
   return (
-    <section className="studio-note" aria-label="Order a similar website">
+    <section id="section-studio" className="studio-note" aria-label="Order a similar website">
       <div className="studio-card">
         {expanded ? (
           <StudioDetails studio={studio} onOrder={openForm} onCollapse={() => setExpanded(false)} />

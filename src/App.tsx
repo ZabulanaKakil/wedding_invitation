@@ -4,13 +4,14 @@ import { IntroEnvelope } from './components/IntroEnvelope'
 import { PhoneShell } from './components/PhoneShell'
 import { Rsvp } from './components/Rsvp'
 import { ScrollCue } from './components/ScrollCue'
+import { InviteRail } from './components/InviteRail'
 import { StudioNote } from './components/StudioNote'
 import { Venue } from './components/Venue'
-import { VisitCount } from './components/VisitCount'
 import { WeddingDate } from './components/WeddingDate'
 
 export default function App() {
   const [scrollUnlocked, setScrollUnlocked] = useState(false)
+  const [cartToken, setCartToken] = useState(0)
 
   return (
     <PhoneShell>
@@ -25,10 +26,10 @@ export default function App() {
         <WeddingDate />
         <Venue />
         <Rsvp />
-        <StudioNote />
-        <VisitCount />
+        <StudioNote cartToken={cartToken} />
       </main>
       <ScrollCue active={scrollUnlocked} />
+      {scrollUnlocked && <InviteRail onCart={() => setCartToken((token) => token + 1)} />}
     </PhoneShell>
   )
 }

@@ -79,7 +79,7 @@ export const content = {
     note: 'Kindly let us know if you will join us, so we may plan seating and meals with care.',
     formUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLSdcaDQocKDSkjnGtQHLKnqB-YBepbme1Ybbt32DU8ORl6wgnQ/viewform?usp=header',
-    formButtonLabel: 'Accept the invitation (click here)',
+    formButtonLabel: 'I accept and I am coming',
   },
 
   studio: {

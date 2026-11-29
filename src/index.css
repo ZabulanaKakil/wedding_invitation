@@ -640,17 +640,98 @@ button {
   padding: 0.4rem 0.9rem 0.75rem;
 }
 
-.visit-count {
-  margin: 0;
-  padding: 0.85rem 1.25rem calc(1.35rem + env(safe-area-inset-bottom));
-  background: #12241c;
-  color: var(--gold-bright);
+.invite-rail {
+  position: absolute;
+  z-index: 40;
+  right: max(0.35rem, env(safe-area-inset-right));
+  top: max(0.75rem, env(safe-area-inset-top));
+  bottom: 5.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  pointer-events: none;
+}
+
+.invite-rail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  pointer-events: auto;
+}
+
+.invite-rail-hit {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--gold) 65%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pearl) 40%, transparent);
+  color: var(--forest);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.invite-rail-hit svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.invite-rail-count {
+  max-width: 4.2rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  color: var(--forest);
+  background: color-mix(in srgb, var(--pearl) 82%, transparent);
+  font-family: var(--font-seal);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
   text-align: center;
-  font-family: var(--font-body);
-  font-size: 0.84rem;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
+}
+
+.invite-rail-heart {
+  fill: transparent;
+  transition: fill 0.45s ease, transform 0.45s ease;
+}
+
+.invite-rail-like--on {
+  color: var(--gold);
+}
+
+.invite-rail-like--on .invite-rail-heart {
+  fill: var(--gold-bright);
+  transform: scale(1);
+  animation: invite-heart-fill 0.45s ease;
+}
+
+@keyframes invite-heart-fill {
+  0% {
+    fill: transparent;
+    transform: scale(0.72);
+  }
+  55% {
+    fill: var(--gold-bright);
+    transform: scale(1.18);
+  }
+  100% {
+    fill: var(--gold-bright);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite-rail-like--on .invite-rail-heart {
+    animation: none;
+  }
 }
 
 .studio-card {
